@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="client.ClientController"
+            style="-fx-background-color: #f4f4f4;">
+
+  <top>
+    <HBox spacing="8">
+      <padding>
+        <Insets top="10" right="10" bottom="10" left="10" />
+      </padding>
+      <children>
+        <Label text="API"/>
+        <TextField fx:id="apiBaseField" prefWidth="280" promptText="http://localhost:8080/fourinline"/>
+        <Label text="Room"/>
+        <TextField fx:id="roomField" prefWidth="120" promptText="ROOM1"/>
+        <Label text="Player"/>
+        <TextField fx:id="playerField" prefWidth="160" promptText="P1"/>
+        <Button fx:id="createBtn" text="Create"/>
+        <Button fx:id="joinBtn" text="Join"/>
+        <Button fx:id="clearBtn" text="Clear"/>
+      </children>
+    </HBox>
+  </top>
+
+  <center>
+    <VBox spacing="10">
+      <padding>
+        <Insets top="10" right="10" bottom="10" left="10" />
+      </padding>
+      <children>
+        <Label fx:id="statusLabel" text="Idle" style="-fx-font-family: 'Consolas'; -fx-font-weight: bold; -fx-text-fill: #333333;"/>
+
+        <HBox fx:id="columnsBox" spacing="6"/>
+
+        <GridPane fx:id="boardGrid" hgap="6" vgap="6" alignment="CENTER" style="-fx-padding: 8; -fx-background-color: #bbbbbb; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.3), 10, 0, 0, 0);">
+        </GridPane>
+
+        <HBox spacing="8" style="-fx-padding: 5 0 0 0;">
+          <children>
+            <Label text="Turn:"/>
+            <Label fx:id="turnLabel"  style="-fx-text-fill: #22d3ee; -fx-font-weight: bold;" text="-"/>
+            <Label text="You:"/>
+            <Label fx:id="youLabel"  style="-fx-text-fill: #22d3ee; -fx-font-weight: bold;" text="-"/>
+            <Label text="State:"/>
+            <Label fx:id="stateLabel" style="-fx-text-fill: #22d3ee; -fx-font-weight: bold;" text="-"/>
+          </children>
+        </HBox>
+      </children>
+    </VBox>
+  </center>
+</BorderPane>
